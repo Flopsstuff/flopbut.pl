@@ -179,6 +179,9 @@ const en = {
       that draws it. A contributor's own words do not have to live here.
     */
     entries: {
+      bricks: {
+        title: 'Bricks, mortar and a can of spray paint',
+      },
       fiveCats: {
         title: 'Five cats, and what Flop gets up to',
         cats: {
@@ -600,6 +603,9 @@ const ru: Dictionary = {
       request: 'запрос',
     },
     entries: {
+      bricks: {
+        title: 'Кирпич, раствор и баллончик краски',
+      },
       fiveCats: {
         title: 'Пять котиков и чем занят Флоп',
         cats: {
@@ -1009,6 +1015,9 @@ const pl: Dictionary = {
       request: 'zgłoszenie',
     },
     entries: {
+      bricks: {
+        title: 'Cegły, zaprawa i puszka farby w sprayu',
+      },
       fiveCats: {
         title: 'Pięć kotów i czym zajmuje się Flop',
         cats: {

@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import Header from './Header.astro';
 import FiveCats from './wall/FiveCats.astro';
 import WallEntry from './wall/WallEntry.astro';
+import WallPlaque from './wall/WallPlaque.astro';
 
 interface Props {
   locale: Locale;
@@ -18,14 +19,17 @@ const t = useTranslations(locale);
 
 <main id="main" class="wall">
   <div class="page">
-    <p class="label">{t.wall.eyebrow}</p>
+    <p class="label stencil">{t.wall.eyebrow}</p>
     <h1 class="title">{t.wall.title}</h1>
-    <p class="prose">{t.wall.body}</p>
 
-    <a class="button cta" href={localizedPath(locale, '/request/')}>
-      <span>{t.wall.cta}</span>
-      <span class="button-arrow" aria-hidden="true">→</span>
-    </a>
+    <div class="notice">
+      <p class="prose">{t.wall.body}</p>
+
+      <a class="button cta" href={localizedPath(locale, '/request/')}>
+        <span>{t.wall.cta}</span>
+        <span class="button-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
 
     {/*
       By default oldest first, newest at the bottom, one <WallEntry> per accepted request. That
@@ -36,23 +40,114 @@ const t = useTranslations(locale);
         <FiveCats locale={locale} />
       </WallEntry>
     </ul>
+
+    <WallPlaque locale={locale} author="Fl0p" issue={28} date="2026-11-28" />
   </div>
 </main>
 
 <Footer locale={locale} />
 
 <style>
+  /*
+    The page is a brick wall: one staggered course of bricks per tile, with a grain layer over it
+    so the bricks do not read as flat colour. Everything on it is pasted, taped or screwed on.
+  */
   .wall {
+    --mortar: #1b1715;
+    --spray: #f2ece0;
+    --tape: rgb(233 221 190 / 0.72);
+
+    position: relative;
+    isolation: isolate;
     padding-block: clamp(4rem, 3rem + 6vw, 9rem);
+    background-color: var(--mortar);
+    background-image:
+      radial-gradient(ellipse at 50% 30%, transparent 40%, rgb(0 0 0 / 0.55) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='80'%3E%3Cg%3E%3Crect x='2' y='2' width='124' height='36' rx='2' fill='%233d2620'/%3E%3Crect x='130' y='2' width='124' height='36' rx='2' fill='%2335211c'/%3E%3Crect x='-62' y='42' width='124' height='36' rx='2' fill='%23412a22'/%3E%3Crect x='66' y='42' width='124' height='36' rx='2' fill='%23382320'/%3E%3Crect x='194' y='42' width='124' height='36' rx='2' fill='%23412a22'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 220px 220px, 256px 80px;
   }
 
+  :global(:root[data-theme='light']) .wall {
+    --mortar: #cfc6b8;
+
+    background-image:
+      radial-gradient(ellipse at 50% 30%, transparent 45%, rgb(60 30 20 / 0.28) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='80'%3E%3Cg%3E%3Crect x='2' y='2' width='124' height='36' rx='2' fill='%23b0634a'/%3E%3Crect x='130' y='2' width='124' height='36' rx='2' fill='%23a25a43'/%3E%3Crect x='-62' y='42' width='124' height='36' rx='2' fill='%23b86d52'/%3E%3Crect x='66' y='42' width='124' height='36' rx='2' fill='%23a85f47'/%3E%3Crect x='194' y='42' width='124' height='36' rx='2' fill='%23b86d52'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .stencil {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    color: var(--spray);
+    background-color: rgb(0 0 0 / 0.35);
+    border: 2px dashed rgb(242 236 224 / 0.6);
+    transform: rotate(-2deg);
+  }
+
+  /* Sprayed straight onto the bricks: a soft overspray halo and a slight lean. */
   .title {
-    font-size: var(--step-5);
-    margin-block: 1.5rem 1.25rem;
+    font-size: var(--step-6);
+    line-height: 1.05;
+    max-width: 18ch;
+    margin-block: 1.5rem 2.5rem;
+    color: var(--spray);
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+    text-shadow:
+      0 0 0.04em var(--spray),
+      0 0 0.18em rgb(242 236 224 / 0.35),
+      0.04em 0.06em 0 rgb(0 0 0 / 0.55);
+  }
+
+  /*
+    A paper notice taped up next to the title. It carries the light palette in either theme,
+    because paper does not change colour when the lights go off.
+  */
+  .notice {
+    --text: #1d1a16;
+    --muted: #3f3a33;
+    --line-strong: #5a5248;
+    --surface: #e9e1cf;
+    --patina: #0e7159;
+
+    position: relative;
+    max-width: 38rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    color: var(--text);
+    background: linear-gradient(175deg, #f7f2e6, #ece4d2);
+    box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.45);
+    transform: rotate(0.8deg);
+  }
+
+  .notice::before,
+  .notice::after {
+    content: '';
+    position: absolute;
+    top: -0.7rem;
+    width: 5.5rem;
+    height: 1.5rem;
+    background: var(--tape);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  }
+
+  .notice::before {
+    left: -1.2rem;
+    transform: rotate(-35deg);
+  }
+
+  .notice::after {
+    right: -1.2rem;
+    transform: rotate(35deg);
+  }
+
+  .notice .prose {
+    color: var(--muted);
   }
 
   .cta {
-    margin-top: 2.5rem;
+    margin-top: 1.75rem;
   }
 
   .entries {
@@ -62,7 +157,16 @@ const t = useTranslations(locale);
     display: grid;
     grid-template-columns: 1fr;
     align-items: start;
-    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  /* Posters never go up quite straight. */
+  .entries > :global(li:nth-child(odd)) {
+    --tilt: -0.6deg;
+  }
+
+  .entries > :global(li:nth-child(even)) {
+    --tilt: 0.7deg;
   }
 
   @media (min-width: 52rem) {
