@@ -1,0 +1,99 @@
+---
+import { type Locale, REPO } from '../../config.ts';
+import { useTranslations } from '../../i18n/utils.ts';
+
+/*
+  The credit for the wall itself: whoever asked for the bricks gets a plaque screwed into them,
+  the way a mural is signed.
+*/
+interface Props {
+  locale: Locale;
+  author: string;
+  issue: number;
+  date: string;
+}
+
+const { locale, author, issue, date } = Astro.props;
+const t = useTranslations(locale);
+const filed = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(date));
+---
+
+<aside class="plaque">
+  <span class="screw" aria-hidden="true"></span>
+  <p class="plaque-title">{t.wall.entries.bricks.title}</p>
+  <p class="plaque-credit">
+    {t.wall.entry.by}
+    <a href={`https://github.com/${author}`}>@{author}</a>
+    <span aria-hidden="true">·</span>
+    <a href={`https://github.com/${REPO.owner}/${REPO.name}/issues/${issue}`}>
+      {t.wall.entry.request} #{issue}
+    </a>
+    <span aria-hidden="true">·</span>
+    <time datetime={date}>{filed}</time>
+  </p>
+  <span class="screw" aria-hidden="true"></span>
+</aside>
+
+<style>
+  .plaque {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0 auto;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0.3rem;
+    color: #2a2112;
+    background: linear-gradient(160deg, #e4c98a 0%, #b8924a 45%, #d8b56d 70%, #9c7a38 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -1px 0 rgb(0 0 0 / 0.25),
+      0 0.4rem 0.9rem rgb(0 0 0 / 0.45);
+  }
+
+  .plaque-title {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .plaque-credit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: var(--step--1);
+  }
+
+  .plaque > p {
+    flex: 1 1 auto;
+  }
+
+  .plaque a {
+    color: inherit;
+    text-decoration-color: rgb(42 33 18 / 0.5);
+  }
+
+  .screw {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background:
+      linear-gradient(45deg, transparent 44%, rgb(0 0 0 / 0.45) 45% 55%, transparent 56%),
+      radial-gradient(circle at 35% 35%, #f1e2bb, #8a6b2e);
+  }
+
+  @media (max-width: 40rem) {
+    .plaque {
+      flex-wrap: wrap;
+      margin-inline: 0;
+    }
+
+    .screw {
+      display: none;
+    }
+  }
+</style>

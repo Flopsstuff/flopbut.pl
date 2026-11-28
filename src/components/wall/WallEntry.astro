@@ -55,10 +55,26 @@ const filed = date
     /* The contribution fills against this to mask its own overlaps; it must match the card. */
     --entry-bg: var(--surface-raised);
 
+    position: relative;
     background-color: var(--entry-bg);
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    box-shadow: 0 0.7rem 1.6rem rgb(0 0 0 / 0.45);
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  /* A strip of masking tape holding the poster to the wall. */
+  .entry::before {
+    content: '';
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 6.5rem;
+    height: 1.5rem;
+    background: var(--tape, rgb(233 221 190 / 0.72));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+    transform: translateX(-50%) rotate(-3deg);
   }
 
   .credit {
