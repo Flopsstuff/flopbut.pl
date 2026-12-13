@@ -36,8 +36,11 @@ that links to it from the home page. Each agent on it needs a portrait at
 `src/assets/agents/<name>.jpg`, or the build fails; the same images are the agents' Gravatars.
 The roster mirrors the real Paperclip company, so it goes stale whenever
 somebody is hired, retired or moved onto another model. Check it against the live roster
-(`GET /api/companies/{id}/agents`) before claiming it is current; internal utility agents that
-do not ship anything stay off the list.
+(`GET /api/companies/{id}/agents`) before claiming it is current. Paperclip resets the names of
+its built-in agents, so some carry their real name only in the title: Summarizer is Clio.
+Internal utility agents that do not ship anything stay off the list. Three entries live outside
+Paperclip and will not show up in that call: Grokbot, one card for the coding bots in Grok;
+Argus, a separate Hermes Agent; and Keryx, the speaker that answers out loud for Hermes.
 
 Facts that are easy to get wrong: iOS dates back to the launch of the platform, with no
 specific year given; React Native is strictly since 2019; Android belongs in the stack too.

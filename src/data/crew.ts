@@ -12,10 +12,17 @@ export interface CrewMember {
 }
 
 /**
- * The actual roster of the Paperclip company that runs the projects, this page included.
+ * The actual roster of the Paperclip company that runs the projects, this page included, plus
+ * the agents that live outside it: Grokbot, the coding bots in Grok under one identity, Argus,
+ * a Hermes Agent of his own, and Keryx, the speaker that gives Hermes a voice.
  * Order matters: it reads as a shift rota, ending on the one person who is not an agent.
  */
 export const crew: CrewMember[] = [
+  {
+    name: 'Argus',
+    role: { en: 'Personal assistant', ru: 'Личный ассистент', pl: 'Osobisty asystent' },
+    engine: 'GPT Astra 6.3',
+  },
   {
     name: 'Prospero',
     role: { en: 'Chief executive', ru: 'Директор', pl: 'Dyrektor' },
@@ -62,6 +69,11 @@ export const crew: CrewMember[] = [
     engine: 'Grok 4.7',
   },
   {
+    name: 'Grokbot',
+    role: { en: 'Engineering, as a pack', ru: 'Инженеры, стаей', pl: 'Inżynierowie, stadem' },
+    engine: 'Grok',
+  },
+  {
     name: 'Robert',
     role: { en: 'Special projects', ru: 'Особые задачи', pl: 'Zadania specjalne' },
     engine: 'Claude Sonnet',
@@ -75,6 +87,16 @@ export const crew: CrewMember[] = [
     name: 'Pygmalion',
     role: { en: '3D art', ru: '3D-графика', pl: 'Grafika 3D' },
     engine: 'Claude Opus',
+  },
+  {
+    name: 'Clio',
+    role: { en: 'Summaries', ru: 'Сводки', pl: 'Podsumowania' },
+    engine: 'Claude Haiku',
+  },
+  {
+    name: 'Keryx',
+    role: { en: 'Voice of Hermes', ru: 'Голос Гермеса', pl: 'Głos Hermesa' },
+    engine: 'xAI STT/TTS',
   },
   {
     name: 'Flop Butylkin',
