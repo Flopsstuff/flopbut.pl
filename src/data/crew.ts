@@ -21,7 +21,7 @@ export const crew: CrewMember[] = [
   {
     name: 'Argus',
     role: { en: 'Personal assistant', ru: 'Личный ассистент', pl: 'Osobisty asystent' },
-    engine: 'GPT Astra 6.3',
+    engine: 'Hermes · GPT Astra 6.3',
   },
   {
     name: 'Prospero',
@@ -51,7 +51,7 @@ export const crew: CrewMember[] = [
   {
     name: 'Lyra',
     role: { en: 'Engineering', ru: 'Инженер', pl: 'Inżynier' },
-    engine: 'Gemini 2.5 Pro',
+    engine: 'Gemini 3.1 Pro',
   },
   {
     name: 'Soren',
@@ -71,7 +71,7 @@ export const crew: CrewMember[] = [
   {
     name: 'Grokbot',
     role: { en: 'Engineering, as a pack', ru: 'Инженеры, стаей', pl: 'Inżynierowie, stadem' },
-    engine: 'Grok',
+    engine: 'Grok Bots',
   },
   {
     name: 'Robert',

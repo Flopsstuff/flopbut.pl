@@ -39,15 +39,18 @@ const human = crew.find((member) => member.human);
         {
           agents.map((member, index) => (
             <li class="card" style={`--i: ${index}`}>
-              {/* Rendered at 2× the largest display size so it stays sharp on retina. */}
-              <Image
-                class="face"
-                src={portraitOf(member.name)}
-                alt=""
-                width={480}
-                height={480}
-                loading={index < 4 ? 'eager' : 'lazy'}
-              />
+              {/* The frame clips the portrait, so the hover zoom stays inside the card. */}
+              <div class="frame">
+                {/* Rendered at 2× the largest display size so it stays sharp on retina. */}
+                <Image
+                  class="face"
+                  src={portraitOf(member.name)}
+                  alt=""
+                  width={480}
+                  height={480}
+                  loading={index < 4 ? 'eager' : 'lazy'}
+                />
+              </div>
               <div class="card-body">
                 <h2 class="name">
                   <span class="pulse" aria-hidden="true" />
@@ -181,6 +184,10 @@ const human = crew.find((member) => member.human);
     background-color: var(--surface);
   }
 
+  .frame {
+    overflow: hidden;
+  }
+
   .face {
     display: block;
     width: 100%;
@@ -189,11 +196,15 @@ const human = crew.find((member) => member.human);
     object-fit: cover;
     /* The renders are lit for a dark room; in the light theme they keep their own background. */
     filter: saturate(0.92);
-    transition: filter 0.25s ease;
+    transition:
+      filter 0.25s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* A slow lean in on the face, not a jump: the frame keeps the card edges still. */
   .card:hover .face {
     filter: saturate(1.08);
+    transform: scale(1.06);
   }
 
   .card-body {
